@@ -85,3 +85,47 @@ export const PRESET_ITEM_PHOTOS: PresetPhoto[] = [
 
 export const DELIVERY_WINDOWS = ['2 days', '3 days', '5 days', '7 days'] as const;
 
+export const COURIER_OPTIONS = ['TCS', 'PostEx', 'Trax', 'Leopards'] as const;
+
+export const DISPUTE_REASONS = [
+  'Item damaged in transit',
+  'Wrong item or size sent',
+  'Not as described in DM',
+  'Empty or tampered parcel',
+] as const;
+
+export const SAMPLE_RECEIPT_IMAGE = svgDataUri(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+    <rect width="480" height="320" fill="#F8FAFC"/>
+    <rect x="70" y="28" width="340" height="264" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="70" y="28" width="340" height="54" rx="12" fill="#0F172A"/>
+    <text x="95" y="61" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">TCS EXPRESS • DISPATCH RECEIPT</text>
+    <text x="95" y="114" font-family="monospace" font-size="13" fill="#475569">CN # : 7791-4820-9312</text>
+    <text x="95" y="140" font-family="system-ui, sans-serif" font-size="13" fill="#475569">FROM : @sara.finds.khi (Karachi)</text>
+    <text x="95" y="166" font-family="system-ui, sans-serif" font-size="13" fill="#475569">TO   : Ali (Lahore) • COD: Rs 0 (Escrow)</text>
+    <line x1="95" y1="190" x2="385" y2="190" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="95" y="210" width="160" height="44" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+    <text x="175" y="237" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#059669">PARCEL ACCEPTED</text>
+    <g fill="#0F172A" transform="translate(280, 212)">
+      <rect x="0" y="0" width="4" height="40"/><rect x="8" y="0" width="2" height="40"/>
+      <rect x="14" y="0" width="6" height="40"/><rect x="24" y="0" width="2" height="40"/>
+      <rect x="30" y="0" width="5" height="40"/><rect x="40" y="0" width="3" height="40"/>
+      <rect x="48" y="0" width="6" height="40"/><rect x="58" y="0" width="2" height="40"/>
+      <rect x="64" y="0" width="4" height="40"/><rect x="74" y="0" width="5" height="40"/>
+    </g>
+  </svg>`
+);
+
+export const SAMPLE_ISSUE_IMAGE = svgDataUri(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+    <rect width="480" height="320" fill="#FEF2F2"/>
+    <rect x="60" y="34" width="360" height="252" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="2"/>
+    <circle cx="240" cy="118" r="34" fill="#FEE2E2"/>
+    <path d="M240 100 L240 122 M240 132 L240 134" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+    <text x="240" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#991B1B">Buyer Evidence Photo</text>
+    <text x="240" y="208" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#B91C1C">Damaged seam &amp; torn packaging</text>
+    <rect x="155" y="228" width="170" height="30" rx="15" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="240" y="247" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#DC2626">TIMESTAMPED UPLOAD</text>
+  </svg>`
+);
+

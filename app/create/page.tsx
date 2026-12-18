@@ -88,8 +88,19 @@ export default function CreateDealPage() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback for restricted clipboard contexts
-      setCopied(false);
+      const textarea = document.createElement('textarea');
+      textarea.value = url;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      } finally {
+        document.body.removeChild(textarea);
+      }
     }
   }
 
@@ -106,13 +117,13 @@ export default function CreateDealPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <div className="relative min-h-screen flex flex-col bg-[#0E0F0E] text-[#F3F5F3]">
       {/* Minimal Header */}
-      <header className="border-b border-slate-200/80 bg-[#F8FAFC]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#0E0F0E]/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-2xl items-center justify-between px-4 sm:px-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#8F9890] transition-colors hover:text-[#F3F5F3]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to home</span>
@@ -120,19 +131,24 @@ export default function CreateDealPage() {
 
           <Link
             href="/"
-            className="flex items-center gap-2 text-sm font-semibold tracking-tight text-slate-900"
+            className="flex items-center gap-2 text-sm font-semibold tracking-tight text-[#F3F5F3]"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0F172A] text-white">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.1] bg-[#151715]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#8FAE8E]" />
             </span>
-            <span>BharosaLink</span>
+            <span className="font-display">BharosaLink</span>
           </Link>
         </div>
       </header>
 
       {/* Main Centered Card */}
-      <main className="flex-1 px-4 py-8 sm:px-6 sm:py-12">
-        <div className="mx-auto max-w-xl">
+      <main className="relative flex-1 px-4 py-8 sm:px-6 sm:py-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 h-[280px] w-[480px] max-w-full rounded-full bg-[#2F6B47]/12 blur-[110px]"
+        />
+
+        <div className="relative mx-auto max-w-xl">
           <AnimatePresence mode="wait">
             {!createdDeal ? (
               <motion.div
@@ -141,15 +157,15 @@ export default function CreateDealPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
+                className="rounded-2xl border border-white/[0.08] bg-[#151715] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_20px_40px_-20px_rgba(0,0,0,0.7)] sm:p-8"
               >
                 <div className="mb-6">
-                  <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+                  <h1 className="font-display text-2xl font-bold tracking-tight text-[#F3F5F3]">
                     Create a Protected Link
                   </h1>
-                  <p className="mt-1 text-sm text-slate-500">
-                    Generate an escrow checkout link in 15 seconds. No login
-                    required.
+                  <p className="mt-1 text-sm text-[#8F9890]">
+                    Generate a secure payment link to share with your buyer in
+                    DMs.
                   </p>
                 </div>
 
@@ -158,7 +174,7 @@ export default function CreateDealPage() {
                   <div>
                     <label
                       htmlFor="item-title"
-                      className="block text-sm font-medium text-slate-800"
+                      className="block text-sm font-medium text-[#F3F5F3]"
                     >
                       Item Name
                     </label>
@@ -168,7 +184,7 @@ export default function CreateDealPage() {
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       placeholder="e.g., Vintage Denim Jacket"
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-white/[0.1] bg-[#0E0F0E] px-3.5 py-2.5 text-sm text-[#F3F5F3] placeholder:text-[#8F9890]/60 transition-colors focus:border-[#8FAE8E] focus:outline-none"
                     />
                   </div>
 
@@ -176,12 +192,12 @@ export default function CreateDealPage() {
                   <div>
                     <label
                       htmlFor="item-price"
-                      className="block text-sm font-medium text-slate-800"
+                      className="block text-sm font-medium text-[#F3F5F3]"
                     >
                       Price (PKR)
                     </label>
                     <div className="relative mt-1.5">
-                      <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-sm font-medium text-slate-400">
+                      <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center font-mono text-xs font-medium text-[#8F9890]">
                         Rs
                       </span>
                       <input
@@ -192,7 +208,7 @@ export default function CreateDealPage() {
                         value={priceInput}
                         onChange={(e) => setPriceInput(e.target.value)}
                         placeholder="4500"
-                        className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-3.5 pl-10 text-sm tabular-nums text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:outline-none"
+                        className="w-full rounded-xl border border-white/[0.1] bg-[#0E0F0E] py-2.5 pr-3.5 pl-10 font-mono text-sm tabular-nums text-[#F3F5F3] placeholder:text-[#8F9890]/60 transition-colors focus:border-[#8FAE8E] focus:outline-none"
                       />
                     </div>
 
@@ -200,27 +216,27 @@ export default function CreateDealPage() {
                     <motion.div
                       layout
                       transition={{ duration: 0.2 }}
-                      className="mt-3 rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5"
+                      className="mt-3 rounded-xl border border-white/[0.08] bg-[#0E0F0E]/80 p-3.5"
                     >
                       <div className="space-y-1.5 text-xs">
-                        <div className="flex items-center justify-between text-slate-600">
+                        <div className="flex items-center justify-between text-[#8F9890]">
                           <span>Item Price</span>
-                          <span className="font-medium tabular-nums text-slate-800">
+                          <span className="font-mono font-medium tabular-nums text-[#F3F5F3]">
                             {formatPkr(validPrice)}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between text-slate-600">
-                          <span>2% Escrow Protection Fee</span>
-                          <span className="font-medium tabular-nums text-slate-800">
+                        <div className="flex items-center justify-between text-[#8F9890]">
+                          <span>2% Protection Fee</span>
+                          <span className="font-mono font-medium tabular-nums text-[#F3F5F3]">
                             {formatPkr(protectionFee)}
                           </span>
                         </div>
-                        <div className="my-1 border-t border-slate-200/80 pt-1.5 flex items-center justify-between text-sm font-semibold text-slate-900">
+                        <div className="my-1 border-t border-dashed border-white/[0.12] pt-2 flex items-center justify-between text-sm font-semibold text-[#F3F5F3]">
                           <span className="flex items-center gap-1.5">
-                            <Lock className="h-3.5 w-3.5 text-[#059669]" />
-                            Total Locked in Escrow
+                            <Lock className="h-3.5 w-3.5 text-[#8FAE8E]" />
+                            Total Held Securely
                           </span>
-                          <span className="tabular-nums text-[#059669]">
+                          <span className="font-mono tabular-nums text-[#8FAE8E]">
                             {formatPkr(totalLocked)}
                           </span>
                         </div>
@@ -230,7 +246,7 @@ export default function CreateDealPage() {
 
                   {/* Delivery Window */}
                   <div>
-                    <span className="block text-sm font-medium text-slate-800">
+                    <span className="block text-sm font-medium text-[#F3F5F3]">
                       Delivery Window
                     </span>
                     <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -243,8 +259,8 @@ export default function CreateDealPage() {
                             onClick={() => setDeliveryWindow(win)}
                             className={`rounded-xl border px-3 py-2 text-xs font-medium transition-all active:scale-[0.98] ${
                               active
-                                ? 'border-[#0F172A] bg-[#0F172A] text-white shadow-2xs'
-                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                                ? 'border-[#8FAE8E]/40 bg-[#2F6B47] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)]'
+                                : 'border-white/[0.08] bg-[#0E0F0E] text-[#8F9890] hover:border-white/[0.18] hover:text-[#F3F5F3]'
                             }`}
                           >
                             {win}
@@ -258,7 +274,7 @@ export default function CreateDealPage() {
                   <div>
                     <label
                       htmlFor="seller-handle"
-                      className="block text-sm font-medium text-slate-800"
+                      className="block text-sm font-medium text-[#F3F5F3]"
                     >
                       Seller Handle
                     </label>
@@ -268,16 +284,16 @@ export default function CreateDealPage() {
                       value={sellerHandle}
                       onChange={(e) => setSellerHandle(e.target.value)}
                       placeholder="e.g., @sara.finds.khi"
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-white/[0.1] bg-[#0E0F0E] px-3.5 py-2.5 text-sm text-[#F3F5F3] placeholder:text-[#8F9890]/60 transition-colors focus:border-[#8FAE8E] focus:outline-none"
                     />
                   </div>
 
                   {/* Item Photo Picker */}
                   <div>
-                    <span className="block text-sm font-medium text-slate-800">
+                    <span className="block text-sm font-medium text-[#F3F5F3]">
                       Item Photo
                     </span>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-[#8F9890]">
                       Pick a sample thumbnail or paste a custom image URL.
                     </p>
 
@@ -296,18 +312,18 @@ export default function CreateDealPage() {
                             }}
                             className={`group relative overflow-hidden rounded-xl border text-left transition-all active:scale-[0.98] ${
                               isSelected
-                                ? 'border-[#0F172A] ring-2 ring-[#0F172A]/15'
-                                : 'border-slate-200 hover:border-slate-300'
+                                ? 'border-[#8FAE8E] ring-2 ring-[#2F6B47]/60'
+                                : 'border-white/[0.08] hover:border-white/[0.2]'
                             }`}
                           >
-                            <div className="aspect-[4/3] w-full bg-slate-100">
+                            <div className="aspect-[4/3] w-full bg-[#0E0F0E]">
                               <img
                                 src={preset.url}
                                 alt={preset.label}
                                 className="h-full w-full object-cover"
                               />
                             </div>
-                            <div className="bg-white px-2 py-1.5 text-[11px] font-medium text-slate-700 truncate">
+                            <div className="bg-[#0E0F0E] px-2 py-1.5 text-[11px] font-medium text-[#F3F5F3] truncate">
                               {preset.label}
                             </div>
                           </button>
@@ -316,29 +332,29 @@ export default function CreateDealPage() {
                     </div>
 
                     <div className="relative mt-2.5">
-                      <ImageIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <ImageIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#8F9890]" />
                       <input
                         type="url"
                         value={customImageUrl}
                         onChange={(e) => setCustomImageUrl(e.target.value)}
                         placeholder="Optional: paste custom image URL (https://...)"
-                        className="w-full rounded-xl border border-slate-200 bg-white py-2 pr-3.5 pl-9 text-xs text-slate-900 placeholder:text-slate-400 transition-colors focus:border-slate-900 focus:outline-none"
+                        className="w-full rounded-xl border border-white/[0.1] bg-[#0E0F0E] py-2 pr-3.5 pl-9 text-xs text-[#F3F5F3] placeholder:text-[#8F9890]/60 transition-colors focus:border-[#8FAE8E] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   {error && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-[#DC2626]">
+                    <div className="rounded-xl border border-[#E05A47]/30 bg-[#E05A47]/10 px-3.5 py-2.5 text-xs font-medium text-[#E05A47]">
                       {error}
                     </div>
                   )}
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-5 py-3 text-sm font-medium text-white shadow-sm transition-all hover:bg-slate-800 active:scale-[0.98]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2F6B47] px-5 py-3 text-sm font-medium text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-all hover:bg-[#3A8257] active:scale-[0.98]"
                   >
                     <span>Generate Protected Link</span>
-                    <ArrowRight className="h-4 w-4 text-emerald-400" />
+                    <ArrowRight className="h-4 w-4 text-white/90" />
                   </button>
                 </form>
               </motion.div>
@@ -349,27 +365,27 @@ export default function CreateDealPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
+                className="rounded-2xl border border-white/[0.08] bg-[#151715] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_20px_40px_-20px_rgba(0,0,0,0.7)] sm:p-8"
               >
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-[#059669]">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#8FAE8E]/30 bg-[#2F6B47]/20 px-3 py-1 text-xs font-medium text-[#8FAE8E]">
                   <Check className="h-3.5 w-3.5" />
                   <span>Protected Link Ready</span>
                 </div>
 
-                <h2 className="mt-4 text-2xl font-semibold tracking-tight text-slate-900">
+                <h2 className="mt-4 font-display text-2xl font-bold tracking-tight text-[#F3F5F3]">
                   {createdDeal.title}
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-[#8F9890]">
                   Share this link in DMs. Buyer will lock{' '}
-                  <span className="font-semibold tabular-nums text-slate-800">
+                  <span className="font-mono font-semibold tabular-nums text-[#F3F5F3]">
                     {formatPkr(createdDeal.totalLockedPkr)}
                   </span>{' '}
-                  in escrow before you ship.
+                  safely before you ship.
                 </p>
 
                 {/* Generated URL Box */}
-                <div className="mt-6 flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50/80 p-3 sm:flex-row sm:items-center sm:justify-between">
-                  <code className="truncate font-mono text-xs text-slate-700">
+                <div className="mt-6 flex flex-col gap-2 rounded-xl border border-white/[0.08] bg-[#0E0F0E] p-3 sm:flex-row sm:items-center sm:justify-between">
+                  <code className="truncate font-mono text-xs text-[#F3F5F3]">
                     {getShareUrl(createdDeal.id)}
                   </code>
 
@@ -378,8 +394,8 @@ export default function CreateDealPage() {
                     onClick={handleCopyLink}
                     className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all active:scale-[0.98] ${
                       copied
-                        ? 'border-emerald-200 bg-emerald-50 text-[#059669]'
-                        : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50'
+                        ? 'border-[#8FAE8E]/40 bg-[#2F6B47]/25 text-[#8FAE8E]'
+                        : 'border-white/[0.1] bg-[#151715] text-[#F3F5F3] hover:border-white/[0.2] hover:bg-white/[0.06]'
                     }`}
                   >
                     {copied ? (
@@ -389,7 +405,7 @@ export default function CreateDealPage() {
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5 text-slate-500" />
+                        <Copy className="h-3.5 w-3.5 text-[#8F9890]" />
                         <span>Copy Link</span>
                       </>
                     )}
@@ -397,22 +413,22 @@ export default function CreateDealPage() {
                 </div>
 
                 {/* Deal Summary */}
-                <div className="mt-5 grid grid-cols-3 gap-3 rounded-xl border border-slate-200/80 p-3.5 text-xs">
+                <div className="mt-5 grid grid-cols-3 gap-3 rounded-xl border border-white/[0.08] bg-[#0E0F0E]/60 p-3.5 text-xs">
                   <div>
-                    <div className="text-slate-500">Seller</div>
-                    <div className="mt-0.5 font-medium text-slate-900 truncate">
+                    <div className="text-[#8F9890]">Seller</div>
+                    <div className="mt-0.5 font-medium text-[#F3F5F3] truncate">
                       {createdDeal.seller.handle}
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-500">Delivery</div>
-                    <div className="mt-0.5 font-medium text-slate-900">
+                    <div className="text-[#8F9890]">Delivery</div>
+                    <div className="mt-0.5 font-medium text-[#F3F5F3]">
                       {createdDeal.deliveryWindow}
                     </div>
                   </div>
                   <div>
-                    <div className="text-slate-500">Escrow Total</div>
-                    <div className="mt-0.5 font-semibold tabular-nums text-[#059669]">
+                    <div className="text-[#8F9890]">Total Held</div>
+                    <div className="mt-0.5 font-mono font-semibold tabular-nums text-[#8FAE8E]">
                       {formatPkr(createdDeal.totalLockedPkr)}
                     </div>
                   </div>
@@ -422,16 +438,16 @@ export default function CreateDealPage() {
                 <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
                   <Link
                     href={`/deal/${createdDeal.id}`}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-5 py-3 text-sm font-medium text-white shadow-sm transition-all hover:bg-slate-800 active:scale-[0.98]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#2F6B47] px-5 py-3 text-sm font-medium text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.16)] transition-all hover:bg-[#3A8257] active:scale-[0.98]"
                   >
                     <span>Open Deal Page</span>
-                    <ArrowRight className="h-4 w-4 text-emerald-400" />
+                    <ArrowRight className="h-4 w-4 text-white/90" />
                   </Link>
 
                   <button
                     type="button"
                     onClick={handleCreateAnother}
-                    className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98]"
+                    className="inline-flex items-center justify-center rounded-xl border border-white/[0.1] bg-[#0E0F0E] px-4 py-3 text-sm font-medium text-[#F3F5F3] transition-all hover:border-white/[0.2] hover:bg-white/[0.06] active:scale-[0.98]"
                   >
                     Create Another
                   </button>
@@ -444,4 +460,3 @@ export default function CreateDealPage() {
     </div>
   );
 }
-
